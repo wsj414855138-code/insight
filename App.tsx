@@ -1,43 +1,43 @@
-import React, { useState } from 'react';
-import Layout from './components/Layout';
-import Dashboard from './components/Dashboard';
-import AudioAnalyzer from './components/AudioAnalyzer';
-import SurveyGenerator from './components/SurveyGenerator';
-import ReportBuilder from './components/ReportBuilder';
-import { ViewState } from './types';
+import React, { useEffect } from 'react';
+import Navigation from './components/Navigation';
+import Hero from './components/Hero';
+import About from './components/About';
+import Experience from './components/Experience';
+import Skills from './components/Skills';
+import Contact from './components/Contact';
 
 function App() {
-  const [currentView, setCurrentView] = useState<ViewState>('dashboard');
-  const [darkMode, setDarkMode] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+    );
 
-  const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
-  };
+    document.querySelectorAll('.animate-on-scroll').forEach((el) => {
+      observer.observe(el);
+    });
 
-  const renderView = () => {
-    switch (currentView) {
-      case 'dashboard':
-        return <Dashboard onNavigate={setCurrentView} />;
-      case 'audio':
-        return <AudioAnalyzer />;
-      case 'survey':
-        return <SurveyGenerator />;
-      case 'report':
-        return <ReportBuilder />;
-      default:
-        return <Dashboard onNavigate={setCurrentView} />;
-    }
-  };
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <Layout 
-      currentView={currentView} 
-      onNavigate={setCurrentView}
-      darkMode={darkMode}
-      toggleDarkMode={toggleDarkMode}
-    >
-      {renderView()}
-    </Layout>
+    <div className="min-h-screen bg-[#080613] bg-grid">
+      <Navigation />
+      <Hero />
+      <About />
+      <Experience />
+      <Skills />
+      <Contact />
+      <footer className="py-8 text-center text-gray-600 text-sm border-t border-white/5">
+        <p>&copy; 2024 · Built with React & Tailwind CSS</p>
+      </footer>
+    </div>
   );
 }
 
